@@ -26,6 +26,10 @@ This repo contains my implementation of the Learnlynk technical test.
 
 ---
 
+<img width="1909" height="1078" alt="Screenshot 2025-12-08 010308" src="https://github.com/user-attachments/assets/153c17f1-4bba-4f93-ae0e-1ac45a056916" />
+
+<img width="1918" height="1079" alt="Screenshot 2025-12-08 001449" src="https://github.com/user-attachments/assets/c4634dd6-e759-4006-8460-42fae32da930" />
+
 ## Stripe Answer
 
 To implement Stripe checkout for an application fee, I would create a table called `payment_requests` with fields: `id`, `application_id`, `amount`, `status`, `checkout_session_id`, and timestamps. When the user decides to pay, I would insert a row with `status = 'pending'`. Immediately after inserting, I would call Stripe’s Checkout Session API on the backend, passing the amount and `application_id` in `metadata`. Stripe returns a `session.id`, which I would store in `payment_requests.checkout_session_id`, then redirect the user to the hosted Checkout URL.
